@@ -3,21 +3,20 @@ package business;
 //Hallo
 
 public class Cafe {
-	
-    private String name;
-    private String ort;
-    private String beschreibung;
-    private String mitBaeckerei;
-    private String[] kaffeeprodukte;
-    
-    public Cafe(String name, String ort, String beschreibung,
-       	String mitBaeckerei, String[] kaffeeprodukte){
-    	this.name = name;
-      	this.ort = ort;
-       	this.beschreibung = beschreibung;
-       	this.mitBaeckerei = mitBaeckerei;
-       	this.kaffeeprodukte = kaffeeprodukte;
-    }
+
+	private String name;
+	private String ort;
+	private String beschreibung;
+	private String mitBaeckerei;
+	private String[] kaffeeprodukte;
+
+	public Cafe(String name, String ort, String beschreibung, String mitBaeckerei, String[] kaffeeprodukte) {
+		this.name = name;
+		this.ort = ort;
+		this.beschreibung = beschreibung;
+		this.mitBaeckerei = mitBaeckerei;
+		this.kaffeeprodukte = kaffeeprodukte;
+	}
 
 	public String getName() {
 		return name;
@@ -58,22 +57,18 @@ public class Cafe {
 	public void setKaffeeprodukte(String[] kaffeeprodukte) {
 		this.kaffeeprodukte = kaffeeprodukte;
 	}
-	
- 	public String getKaffeeprodukteAlsString(char trenner) {
+
+	public String getKaffeeprodukteAlsString(char trenner) {
 		String ergebnis = "";
 		int i = 0;
-		for(i = 0; i < this.getKaffeeprodukte().length - 1; i++) {
-			ergebnis = ergebnis + this.getKaffeeprodukte()[i] + trenner; 
+		for (i = 0; i < this.getKaffeeprodukte().length - 1; i++) {
+			ergebnis = ergebnis + this.getKaffeeprodukte()[i] + trenner;
 		}
-		return ergebnis	+ this.getKaffeeprodukte()[i];
+		return ergebnis + this.getKaffeeprodukte()[i];
 	}
-	
-	public String gibCafeZurueck(char trenner){
-  		return this.getName() + trenner 
-  			+ this.getOrt() + trenner
-  			+ this.getBeschreibung() + trenner
-  		    + this.getMitBaeckerei() + trenner + "\n"
-  		    + this.getKaffeeprodukteAlsString(trenner) + "\n";
-  	}
-}
 
+	public String gibCafeZurueck(char trenner) {
+		return this.getName() + trenner + this.getOrt() + trenner + this.getBeschreibung() + trenner
+				+ this.getMitBaeckerei() + trenner + "\n" + this.getKaffeeprodukteAlsString(trenner) + "\n";
+	}
+}
